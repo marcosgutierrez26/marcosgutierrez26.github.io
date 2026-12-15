@@ -28,8 +28,14 @@ const translations = {
 
     projects_title: "Proyectos",
     projects_intro: "Laboratorios y entornos de práctica que he montado yo mismo",
+    p_link: "Ver código en GitHub",
+    p1_alt: "Tabla con el índice de bastionado de Lynis, que sube de 58 a 68",
+    p3_alt: "Ejecución de GitHub Actions con los trabajos de validación y despliegue correctos",
+    p2_alt: "Archivo docker-compose.yml que levanta PostgreSQL 18",
     p1_title: "Laboratorio DevSecOps — Ubuntu Server",
-    p1_desc: "Laboratorio práctico que aplica seguridad en cada capa, documentado paso a paso. Hasta ahora: scripts de monitorización en Bash y Python, una API en Flask contenerizada y un servidor Ubuntu bastionado (SSH solo con clave, ufw, fail2ban, actualizaciones de seguridad automáticas, Lynis 58 → 68). Lo siguiente: pruebas de seguridad de la aplicación, imágenes de contenedor seguras, controles de seguridad en CI/CD con GitHub Actions y Terraform en AWS",
+    p1_desc: "Laboratorio práctico que aplica seguridad en cada capa, documentado paso a paso. Hasta ahora: scripts de monitorización en Bash y Python, un servidor Ubuntu bastionado (SSH solo con clave, ufw, fail2ban, actualizaciones de seguridad automáticas, Lynis 58 → 68) y una API en Flask contenerizada, probada con pytest (95 % de cobertura), analizada con Bandit y pip-audit, servida con gunicorn y protegida con cabeceras de seguridad. Lo siguiente: imágenes de contenedor seguras, controles de seguridad en CI/CD con GitHub Actions y Terraform en AWS",
+    p3_title: "Laboratorio de Kubernetes — mini-NorteLog",
+    p3_desc: "Clúster de Kubernetes local con k3d (1 server y 2 agents) para una empresa de logística ficticia, desplegado con Kustomize: web en nginx, un servicio con 3 réplicas y sondas de salud, PostgreSQL con almacenamiento persistente y credenciales en un Secret, Adminer y un Ingress de Traefik. Desarrollado con pull requests, con las decisiones de diseño documentadas en ADRs y un pipeline de CI que valida los manifiestos (yamllint, kubeconform, gitleaks) y los despliega en un clúster k3d real",
     p2_title: "Laboratorio de control de acceso en PostgreSQL",
     p2_desc: "Despliegue de PostgreSQL con Docker y configuración de bases de datos, usuarios, roles, vistas y permisos de acceso granulares. Implementación de restricciones de privilegios y procedimientos de copia de seguridad y restauración",
 
@@ -57,7 +63,7 @@ const translations = {
     sk1_t: "Sistemas",
     sk2_t: "Redes",
     sk3_t: "Seguridad",
-    sk3_d: "Bastionado, análisis de vulnerabilidades, Nmap, Wireshark, logs",
+    sk3_d: "Bastionado (Lynis, ufw, fail2ban), análisis de vulnerabilidades, Bandit, pip-audit, gitleaks, Nmap, Wireshark, logs",
     sk4_t: "Scripting",
     sk5_t: "Idiomas",
     sk5_d: "Inglés B2, alemán A1, español nativo",
@@ -99,8 +105,14 @@ const translations = {
 
     projects_title: "Projekte",
     projects_intro: "Übungslabore und Umgebungen, die ich selbst aufgebaut habe",
+    p_link: "Code auf GitHub ansehen",
+    p1_alt: "Tabelle mit dem Lynis-Härtungsindex, der von 58 auf 68 steigt",
+    p3_alt: "GitHub-Actions-Lauf mit erfolgreicher Validierung und Bereitstellung",
+    p2_alt: "docker-compose.yml, die PostgreSQL 18 startet",
     p1_title: "DevSecOps-Labor — Ubuntu Server",
-    p1_desc: "Praxislabor, das Sicherheit auf jeder Ebene umsetzt, Schritt für Schritt dokumentiert. Bisher: Monitoring-Skripte in Bash und Python, eine containerisierte Flask-API und ein gehärteter Ubuntu-Server (SSH nur mit Schlüssel, ufw, fail2ban, automatische Sicherheitsupdates, Lynis 58 → 68). Als Nächstes: Sicherheitstests der Anwendung, sichere Container-Images, Sicherheitsprüfungen in CI/CD mit GitHub Actions und Terraform auf AWS",
+    p1_desc: "Praxislabor, das Sicherheit auf jeder Ebene umsetzt, Schritt für Schritt dokumentiert. Bisher: Monitoring-Skripte in Bash und Python, ein gehärteter Ubuntu-Server (SSH nur mit Schlüssel, ufw, fail2ban, automatische Sicherheitsupdates, Lynis 58 → 68) und eine containerisierte Flask-API, getestet mit pytest (95 % Abdeckung), gescannt mit Bandit und pip-audit, betrieben mit gunicorn und geschützt durch Security-Header. Als Nächstes: sichere Container-Images, Sicherheitsprüfungen in CI/CD mit GitHub Actions und Terraform auf AWS",
+    p3_title: "Kubernetes-Labor — mini-NorteLog",
+    p3_desc: "Lokaler Kubernetes-Cluster mit k3d (1 Server, 2 Agents) für ein fiktives Logistikunternehmen, bereitgestellt mit Kustomize: eine nginx-Website, ein Dienst mit 3 Replikas und Health-Probes, PostgreSQL mit persistentem Speicher und Zugangsdaten in einem Secret, Adminer und ein Traefik-Ingress. Entwickelt über Pull Requests, mit Designentscheidungen als ADRs dokumentiert und einer CI-Pipeline, die die Manifeste prüft (yamllint, kubeconform, gitleaks) und in einem echten k3d-Cluster bereitstellt",
     p2_title: "PostgreSQL-Zugriffskontroll-Labor",
     p2_desc: "Bereitstellung von PostgreSQL mit Docker und Konfiguration von Datenbanken, Benutzern, Rollen, Views und feingranularen Zugriffsrechten. Umsetzung von Rechtebeschränkungen sowie Backup- und Wiederherstellungsverfahren",
 
@@ -128,7 +140,7 @@ const translations = {
     sk1_t: "Systeme",
     sk2_t: "Netzwerke",
     sk3_t: "Sicherheit",
-    sk3_d: "Härtung, Schwachstellenanalyse, Nmap, Wireshark, Logs",
+    sk3_d: "Härtung (Lynis, ufw, fail2ban), Schwachstellenanalyse, Bandit, pip-audit, gitleaks, Nmap, Wireshark, Logs",
     sk4_t: "Scripting",
     sk5_t: "Sprachen",
     sk5_d: "Englisch B2, Deutsch A1, Spanisch (Muttersprache)",
@@ -159,6 +171,10 @@ const translations = {
   elements.forEach(function (el) {
     en[el.dataset.i18n] = el.textContent;
   });
+
+  // Textos alternativos de las capturas (atributo alt).
+  const images = document.querySelectorAll("[data-i18n-alt]");
+  images.forEach(function (img) { en[img.dataset.i18nAlt] = img.alt; });
   translations.en = en;
 
   function setLanguage(lang) {
@@ -167,6 +183,11 @@ const translations = {
     elements.forEach(function (el) {
       const text = dict[el.dataset.i18n];
       if (text !== undefined) el.textContent = text;
+    });
+
+    images.forEach(function (img) {
+      const alt = dict[img.dataset.i18nAlt];
+      if (alt !== undefined) img.alt = alt;
     });
 
     document.documentElement.lang = lang;

@@ -72,7 +72,7 @@
           <li class="now">
             <span class="node" aria-hidden="true"></span>
             <span class="s-name" data-i18n="st4">Security scans</span>
-            <span class="s-tech">Bandit · Trivy</span>
+            <span class="s-tech">pytest · Bandit · pip-audit · Trivy</span>
             <span class="sr" data-i18n="rm_now">In progress</span>
           </li>
           <li>
@@ -103,8 +103,19 @@
         <li>
           <a href="https://github.com/marcosgutierrez26/devsecops-lab">
             <span class="p-title" data-i18n="p1_title">DevSecOps Lab — Ubuntu Server</span>
-            <span class="p-desc" data-i18n="p1_desc">A hands-on lab that applies security at every layer, documented step by step. So far: Bash and Python monitoring scripts, a containerized Flask API and a hardened Ubuntu server (key-only SSH, ufw, fail2ban, automatic security updates, Lynis 58 → 68). Next: application security testing, secure container images, CI/CD security gates with GitHub Actions and Terraform on AWS</span>
-            <span class="p-tech">Ubuntu · Bash · Python · Docker · GitHub Actions · Terraform</span>
+            <span class="p-desc" data-i18n="p1_desc">A hands-on lab that applies security at every layer, documented step by step. So far: Bash and Python monitoring scripts, a hardened Ubuntu server (key-only SSH, ufw, fail2ban, automatic security updates, Lynis 58 → 68) and a containerized Flask API tested with pytest (95% coverage), scanned with Bandit and pip-audit, served with gunicorn and protected with security headers. Next: secure container images, CI/CD security gates with GitHub Actions and Terraform on AWS</span>
+            <span class="p-tech">Ubuntu · Bash · Python · Docker · pytest · Bandit · GitHub Actions · Terraform</span>
+            <span class="p-link" data-i18n="p_link">View code on GitHub</span>
+            <img class="p-shot" src="img/devsecops-lynis.webp" width="704" height="431" loading="lazy" alt="Table with the Lynis hardening index rising from 58 to 68" data-i18n-alt="p1_alt">
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/marcosgutierrez26/mini-nortelog-k8s">
+            <span class="p-title" data-i18n="p3_title">Kubernetes Lab — mini-NorteLog</span>
+            <span class="p-desc" data-i18n="p3_desc">Local Kubernetes cluster built with k3d (1 server, 2 agents) for a fictional logistics company, deployed with Kustomize: an nginx website, a 3-replica service with health probes, PostgreSQL with persistent storage and credentials kept in a Secret, Adminer and a Traefik Ingress. Built through pull requests, with design decisions documented as ADRs and a CI pipeline that validates the manifests (yamllint, kubeconform, gitleaks) and deploys them to a real k3d cluster</span>
+            <span class="p-tech">Kubernetes · k3d · Kustomize · PostgreSQL · Traefik · GitHub Actions</span>
+            <span class="p-link" data-i18n="p_link">View code on GitHub</span>
+            <img class="p-shot" src="img/mini-nortelog-ci.webp" width="1000" height="604" loading="lazy" alt="GitHub Actions run with the validation and deployment jobs passing" data-i18n-alt="p3_alt">
           </a>
         </li>
         <li>
@@ -112,6 +123,8 @@
             <span class="p-title" data-i18n="p2_title">PostgreSQL Access Control Lab</span>
             <span class="p-desc" data-i18n="p2_desc">Deployed PostgreSQL with Docker and configured databases, users, roles, views and granular access permissions. Implemented privilege restrictions and backup/restore procedures</span>
             <span class="p-tech">Docker · PostgreSQL · SQL · Linux</span>
+            <span class="p-link" data-i18n="p_link">View code on GitHub</span>
+            <img class="p-shot" src="img/postgresql-compose.webp" width="700" height="424" loading="lazy" alt="docker-compose.yml file that starts PostgreSQL 18" data-i18n-alt="p2_alt">
           </a>
         </li>
       </ul>
@@ -155,12 +168,21 @@
 
     <section id="certifications">
       <h2 data-i18n="cert_title">Certifications &amp; Courses</h2>
-      <ul class="projects">
+      <ul class="projects certs">
+        <li>
+          <a href="https://www.credly.com/badges/668d1f8f-87b3-4598-b296-8db0e8795b26" target="_blank" rel="noopener">
+            <span class="p-title">AWS Academy Graduate - Cloud Architecting - Training Badge</span>
+            <span class="p-desc">Amazon</span>
+            <span class="p-tech">12/2026</span>
+            <img class="p-badge" src="https://images.credly.com/size/220x220/images/fcafd0c9-42da-4703-a191-0c397203dc1b/blob" width="88" height="88" loading="lazy" alt="">
+          </a>
+        </li>
         <li>
           <a href="https://www.credly.com/badges/6d2efbd3-e63f-40c7-8d8a-0c00ca196853" target="_blank" rel="noopener">
             <span class="p-title">AWS Academy Graduate - Cloud Operations - Training Badge</span>
             <span class="p-desc">Amazon</span>
             <span class="p-tech">11/2026</span>
+            <img class="p-badge" src="https://images.credly.com/size/220x220/images/07e7ba52-aea4-431f-ba2d-a4113efd1d5a/blob" width="88" height="88" loading="lazy" alt="">
           </a>
         </li>
         <li>
@@ -168,14 +190,8 @@
             <span class="p-title">AWS Academy Graduate - Cloud Foundations - Training Badge</span>
             <span class="p-desc">Amazon</span>
             <span class="p-tech">04/2026</span>
+            <img class="p-badge" src="https://images.credly.com/size/220x220/images/e3541a0c-dd4a-4820-8052-5001006efc85/blob" width="88" height="88" loading="lazy" alt="">
           </a>
-        </li>
-        <li>
-          <div>
-            <span class="p-title">NSE 3</span>
-            <span class="p-desc">Fortinet</span>
-            <span class="p-tech">10/2026</span>
-          </div>
         </li>
       </ul>
     </section>
@@ -184,11 +200,11 @@
       <h2 data-i18n="skills_title">Skills</h2>
       <dl class="skills">
         <div><dt data-i18n="sk1_t">Systems</dt><dd>Windows Server, Linux (Debian, Ubuntu), Active Directory</dd></div>
-        <div><dt data-i18n="sk6_t">Cloud &amp; DevSecOps</dt><dd>AWS, Docker, Git</dd></div>
-        <div><dt data-i18n="sk7_t">Learning now</dt><dd>AWS Solutions Architect Associate, Terraform, CI/CD security (GitHub Actions, Trivy, Checkov), Kubernetes</dd></div>
+        <div><dt data-i18n="sk6_t">Cloud &amp; DevSecOps</dt><dd>AWS, Docker, Kubernetes (k3d), Git, GitHub Actions</dd></div>
+        <div><dt data-i18n="sk7_t">Learning now</dt><dd>AWS Solutions Architect Associate, Terraform, CI/CD security (Trivy, hadolint, Checkov)</dd></div>
         <div><dt data-i18n="sk4_t">Scripting</dt><dd>Bash, PowerShell, Python</dd></div>
         <div><dt data-i18n="sk2_t">Networking</dt><dd>TCP/IP, VLANs, DNS, DHCP, VPN</dd></div>
-        <div><dt data-i18n="sk3_t">Security</dt><dd data-i18n="sk3_d">Hardening, vulnerability analysis, Nmap, Wireshark, logs</dd></div>
+        <div><dt data-i18n="sk3_t">Security</dt><dd data-i18n="sk3_d">Hardening (Lynis, ufw, fail2ban), vulnerability analysis, Bandit, pip-audit, gitleaks, Nmap, Wireshark, logs</dd></div>
         <div><dt data-i18n="sk5_t">Languages</dt><dd data-i18n="sk5_d">English B2, German A1, Native Spanish</dd></div>
       </dl>
     </section>

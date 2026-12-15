@@ -180,22 +180,6 @@ h2 { font-size: 1.6rem; font-weight: 800; margin-bottom: 0.6rem; }
   color: transparent;
 }
 
-/* Flecha en las filas que son enlaces */
-.projects li > a .p-title::after {
-  content: " \2197";
-  color: var(--accent);
-  opacity: 0;
-  display: inline-block;
-  transform: translate(-0.3rem, 0.3rem);
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
-
-.projects li > a:hover .p-title::after,
-.projects li > a:focus-visible .p-title::after {
-  opacity: 1;
-  transform: none;
-}
-
 /* Aparición suave al hacer scroll (la activa el script) */
 .js .reveal {
   opacity: 0;
@@ -213,9 +197,10 @@ h2 { font-size: 1.6rem; font-weight: 800; margin-bottom: 0.6rem; }
 .projects li > a,
 .projects li > div {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 0.15rem 1.5rem;
-  padding: 1.4rem 0;
+  grid-template-columns: 1fr 21rem;
+  grid-template-rows: auto auto auto 1fr;
+  gap: 0.5rem 2rem;
+  padding: 1.8rem 0;
   text-decoration: none;
 }
 
@@ -229,14 +214,69 @@ h2 { font-size: 1.6rem; font-weight: 800; margin-bottom: 0.6rem; }
 .p-desc { grid-column: 1; color: var(--muted); }
 
 .p-tech {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  align-self: center;
-  max-width: 14rem;
+  grid-column: 1;
   font-family: var(--mono);
   font-size: 0.8rem;
   color: var(--muted);
-  text-align: right;
+}
+
+/* Enlace visible al repositorio */
+.p-link {
+  grid-column: 1;
+  justify-self: start;
+  align-self: start;
+  margin-top: 0.3rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--accent);
+}
+
+.p-link::after {
+  content: " \2192";
+  display: inline-block;
+  margin-left: 0.35rem;
+  transition: transform 0.2s ease;
+}
+
+.projects li > a:hover .p-link { text-decoration: underline; text-underline-offset: 4px; }
+.projects li > a:hover .p-link::after { transform: translateX(0.25rem); }
+
+/* Captura real de cada proyecto */
+.p-shot {
+  grid-column: 2;
+  grid-row: 1 / span 4;
+  align-self: center;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: left top;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  transition: border-color 0.2s ease;
+}
+
+.projects li > a:hover .p-shot { border-color: var(--accent); }
+
+/* En pantallas medianas y móviles, la captura va debajo del texto */
+@media (max-width: 800px) {
+  .projects li > a { grid-template-columns: 1fr; }
+  .p-shot { grid-column: 1; grid-row: auto; margin-top: 0.8rem; }
+}
+
+/* Insignia oficial de cada curso, a la derecha (también en móvil) */
+.projects.certs li > a { grid-template-columns: minmax(0, 1fr) 5.5rem; grid-template-rows: auto; }
+
+.p-badge {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  align-self: center;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 560px) {
+  .projects.certs li > a { grid-template-columns: minmax(0, 1fr) 4rem; column-gap: 1rem; }
 }
 
 .timeline { list-style: none; margin-top: 1.5rem; border-left: 2px solid var(--line); }
@@ -330,7 +370,6 @@ footer {
   .hero { padding: 2rem 0 2.5rem; }
   .projects li > a,
   .projects li > div { grid-template-columns: 1fr; }
-  .p-tech { grid-column: 1; grid-row: auto; text-align: left; max-width: none; margin-top: 0.4rem; }
   .skills div { grid-template-columns: 1fr; gap: 0.1rem; }
 }
 
@@ -364,7 +403,7 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   .avail .dot { animation: none; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
-  .projects li > a .p-title::after { transition: none; }
+  .p-link::after { transition: none; }
   .to-top { transition: none; }
   html { scroll-behavior: auto; }
   .projects li > a { transition: none; }
@@ -540,8 +579,6 @@ footer {
   /* Botones de idioma más fáciles de pulsar */
   .lang button { padding: 0.5rem 0.8rem; font-size: 0.82rem; }
 
-  /* Sin flecha de hover en móvil: evita una línea vacía bajo títulos largos */
-  .projects li > a .p-title::after { display: none; }
   .projects li > a:hover { padding-left: 0; }
 
   .hero h1 { margin-bottom: 1rem; }
