@@ -245,11 +245,13 @@ const translations = {
   }
 
   // Idioma: el guardado por el usuario; si no hay, el del navegador; si no, inglés.
+  // Idiomas activos (el alemán está en las traducciones pero desactivado de momento).
+  const enabled = ["en", "es"];
   let saved = null;
   try { saved = localStorage.getItem("lang"); } catch (e) { /* almacenamiento no disponible */ }
   if (!saved) {
     const browser = (navigator.language || "en").slice(0, 2).toLowerCase();
-    saved = translations[browser] ? browser : "en";
+    saved = enabled.includes(browser) ? browser : "en";
   }
-  if (saved !== "en" && translations[saved]) setLanguage(saved);
+  if (saved !== "en" && enabled.includes(saved)) setLanguage(saved);
 })();
